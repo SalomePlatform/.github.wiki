@@ -1,7 +1,8 @@
 ## How to compile SALOME with SAT ?
-SALOME build is eased with SALOME Tool (SAT) which implements a DAG scheduler with the different products which constitute SALOME.
+Building and compiling SALOME is made more convenient with the SALOME  Tool (SAT). SAT, developed in Python, offers a universal and unified  solution for preparing, compiling, and packaging the various components  of SALOME.
 
-SAT permits an universal approach used to build SALOME.
+
+
 Currently, following Linux and Windows distributions are supported.
 
 <center>
@@ -41,7 +42,7 @@ Currently, following Linux and Windows distributions are supported.
 
 
 ### Building SALOME on Linux
-To build SALOME on Windows, you need to proceed as follows:
+To build SALOME on Linux, you need to proceed as follows:
 
 i. Ensure that you have ``python-is-python3`` installed on your Linux distribution, otherwise, install it with this command line:
 ```bash
@@ -80,7 +81,7 @@ vi. Prepare SALOME source code
 cd $SALOME_WORKSPACE
 SAT/sat -o "APPLICATION.properties.github='yes'"  prepare SALOME-master-native
 ```
-THis command will:
+This command will:
 - retrieve all SALOME sources from their official GitHub repositories in directory ``SALOME-master-native-<PLATFORM TAG>/SOURCES``
 - retrieve some prerequisites from the official CEA ftp anonymous repository
 - check whether some mandatory system packages are present by running either ``dpkg-check`` or ``rpm`` commands.
@@ -122,7 +123,7 @@ cd $SALOME_WORKSPACE
 SAT/sat -o "APPLICATION.properties.github='yes'" -o  compile SALOME-master-native -p SHAPER --clean_all
 ```
 
-i. Once this done, you can then, to improve development cycles, do:
+ii. Once this is done, you can then, to improve development cycles, do:
 
 ```bash
 cd $SALOME_WORKSPACE
@@ -158,9 +159,9 @@ iii. Attach gdb to the ``SALOME_Session_NoServer`` process
 
 ## Building SALOME on Windows
 To build SALOME on Windows, a certain number of prerequisites need to be met.
-- git needs to be installed
-- python
-- visual Studio Code (2017)
+- [git](https://gitforwindows.org/) needs to be installed
+- [python](https://www.python.org/downloads/windows/)
+- [visual Studio Code (2017)](https://visualstudio.microsoft.com/vs/older-downloads/)
 
 Then, you need to proceed as follows:
 
@@ -191,7 +192,7 @@ cd %SALOME_WORKSPACE%
 python SAT\sat config --list
 ```
 
-vi. Fix several paths. To do this, download this Batch script [SALOMEDeveloper.bat]() and execute it in ``%SALOME_WORKSPACE%.
+vi. Fix several paths. To do this, download this Batch script [SALOMEDeveloper.bat]() and execute it in `%SALOME_WORKSPACE%`.
 This script is shipped with SALOME archive.
 
 ```powershell
