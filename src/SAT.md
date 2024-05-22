@@ -62,7 +62,7 @@ git clone git@github.com:SalomePlatform/sat_salome.git SAT_SALOME
 iii. Run the following command to expose ``SAT_SALOME`` to ``SAT``
 ```bash
 cd $SALOME_WORKSPACE
-SAT/sat init --init_project $PWD/SAT_SALOME/salome.pyconf
+SAT/sat init --add_project $PWD/SAT_SALOME/salome.pyconf
 ```
 iv. Check that ``SALOME-master-native`` is exposed:
 
