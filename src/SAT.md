@@ -56,8 +56,8 @@ sudo dnf install python-is-python3
 ii. First, you need to clone SAT and SAT_SALOME:
 ```bash
 export SALOME_WORKSPACE=$PWD
-git clone git@github.com:SalomePlatform/sat.git SAT
-git clone git@github.com:SalomePlatform/sat_salome.git SAT_SALOME
+git clone https://github.com/SalomePlatform/sat.git SAT
+git clone https://github.com/SalomePlatform/sat_salome.git SAT_SALOME
 ```
 iii. Run the following command to expose ``SAT_SALOME`` to ``SAT``
 ```bash
