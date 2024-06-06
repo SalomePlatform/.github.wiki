@@ -176,8 +176,8 @@ iii. clone SAT and SAT_SALOME
 ```powershell
 cd C:\S
 set SALOME_WORKSPACE=%CD%
-git clone git@github.com:SalomePlatform/sat.git SAT
-git clone git@github.com:SalomePlatform/sat_salome.git SAT_SALOME
+git clone https://github.com/SalomePlatform/sat.git SAT
+git clone https://github.com/SalomePlatform/sat_salome.git SAT_SALOME
 ```
 
 iv. Expose ``SAT_SALOME`` to ``SAT``
