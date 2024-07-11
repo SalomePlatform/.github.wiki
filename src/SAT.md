@@ -163,7 +163,6 @@ SALOME-master-native-<PLATFORM TAG>/salome
 ## Building SALOME on Windows
 To build SALOME on Windows, a certain number of prerequisites need to be met.
 - [git](https://gitforwindows.org/) needs to be installed
-- [python](https://www.python.org/downloads/windows/)
 - [visual Studio C++ 2017 or 2019](https://visualstudio.microsoft.com/vs/older-downloads/)
 
 Then, you need to proceed as follows:
