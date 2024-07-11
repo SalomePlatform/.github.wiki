@@ -44,7 +44,7 @@ Currently, following Linux and Windows distributions are supported.
 ### Building SALOME on Linux
 To build SALOME on Linux, you need to proceed as follows:
 
-i. Ensure that you have ``python-is-python3`` installed on your Linux distribution, otherwise, install it with this command line:
+1. Ensure that you have ``python-is-python3`` installed on your Linux distribution, otherwise, install it with this command line:
 ```bash
 sudo apt install python-is-python3
 ```
@@ -53,30 +53,30 @@ or:
 sudo dnf install python-is-python3
 ```
 
-ii. First, you need to clone SAT and SAT_SALOME:
+2. First, you need to clone SAT and SAT_SALOME:
 ```bash
 export SALOME_WORKSPACE=$PWD
 git clone https://github.com/SalomePlatform/sat.git SAT
 git clone https://github.com/SalomePlatform/sat_salome.git SAT_SALOME
 ```
-iii. Run the following command to expose ``SAT_SALOME`` to ``SAT``
+3. Run the following command to expose ``SAT_SALOME`` to ``SAT``
 ```bash
 cd $SALOME_WORKSPACE
 SAT/sat init --add_project $PWD/SAT_SALOME/salome.pyconf
 ```
-iv. Check that ``SALOME-master-native`` is exposed:
+4. Check that ``SALOME-master-native`` is exposed:
 
 ```bash
 cd $SALOME_WORKSPACE
 SAT/sat config --list |grep SALOME
 ```
-v. check that all SALOME prerequisites are present and install all missing ones. To do this, run:
+5. check that all SALOME prerequisites are present and install all missing ones. To do this, run:
 ```bash
 cd $SALOME_WORKSPACE
 SAT/sat config SALOME-master-native --check_system
 ```
 
-vi. Prepare SALOME source code
+6. Prepare SALOME source code
 ```bash
 cd $SALOME_WORKSPACE
 SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-native
@@ -90,13 +90,13 @@ This command will:
 
 **Note** that you can target permanently GitHub repository by editing the SALOME-master-native.pyconf file and set git_server to github
 
-vii. Compile SALOME by running:
+7. Compile SALOME by running:
 ```bash
 cd $SALOME_WORKSPACE
 SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-native --clean_all
 ```
 
-viii. Generate an environment script in bash and a SALOME launcher
+8. Generate an environment script in bash and a SALOME launcher
 ```bash
 cd $SALOME_WORKSPACE
 SAT/sat -o "APPLICATION.properties.git_server='github'"  environ SALOME-master-native
@@ -104,13 +104,13 @@ SAT/sat -o "APPLICATION.properties.git_server='github'"  launcher SALOME-master-
 SAT/sat -o "APPLICATION.properties.git_server='github'"  launcher SALOME-master-native --use_mesa --name mesa_salome
 ```
 
-ix. Launch SALOME by running either ``salome`` or ``mesa_salome``:
+9. Launch SALOME by running either ``salome`` or ``mesa_salome``:
 ```bash
 cd $SALOME_WORKSPACE
 SALOME-master-native-<PLATFORM TAG>/salome
 ```
 
-x. Check consistency, by running in a SALOME session:
+10. Check consistency, by running in a SALOME session:
 ```python
 import salome_test
 ```
@@ -118,7 +118,7 @@ import salome_test
 ### Compiling a SALOME module in Debug mode
 To compile a SALOME module in Debug mode:
 
-i. Edit file ``SALOME-master-native.pyconf`` and set ``debug`` to ``yes``
+1. Edit file ``SALOME-master-native.pyconf`` and set ``debug`` to ``yes``
 
 Then compile the module (e.g. SHAPER) with the following command line:
 ```bash
@@ -126,7 +126,7 @@ cd $SALOME_WORKSPACE
 SAT/sat -o "APPLICATION.properties.git_server='github'" -o  compile SALOME-master-native -p SHAPER --clean_all
 ```
 
-ii. Once this is done and in order to improve development cycles, do:
+2. Once this is done and in order to improve development cycles, do:
 
 ```bash
 cd $SALOME_WORKSPACE
@@ -140,7 +140,7 @@ make install
 To debug SALOME on Linux, you need to have gdb installed on your Linux platform and you can proceed as follows:
 
 
-i. Ensure that on Linux, you can use advanced features of gdb by checking that the following command line returns ``0``.
+1. Ensure that on Linux, you can use advanced features of gdb by checking that the following command line returns ``0``.
 ```bash
 cat /proc/sys/kernel/yama/ptrace_scope
 ```
@@ -151,28 +151,28 @@ sudo echo 0 > /etc/sysctl.d/10-ptrace.conf
 # reload configuration
 sudo sysctl --system
 ```
-ii. Launch SALOME
+2. Launch SALOME
 
 ```bash
 cd $SALOME_WORKSPACE
 SALOME-master-native-<PLATFORM TAG>/salome
 ```
-iii. Attach gdb to the ``SALOME_Session_NoServer`` process
+3. Attach gdb to the ``SALOME_Session_NoServer`` process
 
 
 ## Building SALOME on Windows
 To build SALOME on Windows, a certain number of prerequisites need to be met.
 - [git](https://gitforwindows.org/) needs to be installed
 - [python](https://www.python.org/downloads/windows/)
-- [visual Studio Code (2017)](https://visualstudio.microsoft.com/vs/older-downloads/)
+- [visual Studio C++ 2017 or 2019](https://visualstudio.microsoft.com/vs/older-downloads/)
 
 Then, you need to proceed as follows:
 
-i. retrieve the latest SALOME official Windows distribution, e.g. ``SALOME-master.zip``
+1. retrieve the latest SALOME official Windows distribution. Below, we illustrate the approach with ``SALOME-master.zip``, while the same recipe applies to any SALOME Windows installation like e.g. ``SALOME-9.12.0``.
 
-ii. Extract it to a directory like e.g. ``C:\S\SALOME-master``
+2. Extract it to a directory like e.g. ``C:\S\SALOME-master``
 
-iii. clone SAT and SAT_SALOME
+3. clone ``SAT`` and ``SAT_SALOME``:
 ```powershell
 cd C:\S
 set SALOME_WORKSPACE=%CD%
@@ -180,83 +180,91 @@ git clone https://github.com/SalomePlatform/sat.git SAT
 git clone https://github.com/SalomePlatform/sat_salome.git SAT_SALOME
 ```
 
-iv. Expose ``SAT_SALOME`` to ``SAT``
+4. Expose ``SAT_SALOME`` to ``SAT``
 ```powershell
 cd %SALOME_WORKSPACE%
 copy /Y SAT_SALOME\salome-W10.pyconf SAT_SALOME\salome.pyconf
-python SAT\sat init --add_project %CD%\SAT_SALOME\salome.pyconf
+SALOME-master\W64\Python\python.exe SAT\sat init --add_project %CD%\SAT_SALOME\salome.pyconf
 ```
 
-v. Check that SALOME applications are exposed to ``SAT``
+5. Check that SALOME applications are exposed to ``SAT``
 ```powershell
 cd %SALOME_WORKSPACE%
-python SAT\sat config --list
+SALOME-master\W64\Python\python.exe SAT\sat config --list
 ```
 
-vi. Fix several paths. To do this, download this Batch script [SALOMEDeveloper.bat]() and execute it in `%SALOME_WORKSPACE%`.
-This script is shipped with SALOME archive.
-
-```powershell
-cd %SALOME_WORKSPACE%
-call SALOMEDeveloper.bat
-```
-This script will simply parse all files and fix path to the one in use.
-
-vii. Generate a SALOME launcher as well as environment files
+6. Fix several paths. To do this, download this Batch script [install_bin.bat](https://github.com/SalomePlatform/.github/wiki/scripts/install_bin.bat.txt) and execute it in `%SALOME_WORKSPACE%`. This script is distributed with SALOME archive.
 
 ```powershell
 cd %SALOME_WORKSPACE%
-python SAT\sat environ SALOME-master
-python SAT\sat launcher SALOME-master
+call install_bin.bat --application SALOME-master
+```
+The ``install_bin.bat`` script will simply parse all files and fix path to the one in use.
+
+Note that you can also use ``install_bin.bat`` script to do steps 2 to 4
+  ```powershell
+cd %SALOME_WORKSPACE%
+  call install_bin.bat --clone-sat --application SALOME-master
+  ```
+The script ``install_bin.bat`` implements a series of options. To list the available options, run:
+  ```powershell
+cd %SALOME_WORKSPACE%
+  call install_bin.bat --help
 ```
 
-viii. Prepare SALOME sources
+7. Generate a SALOME launcher as well as environment files
+
 ```powershell
 cd %SALOME_WORKSPACE%
-python SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows
+SALOME-master\W64\Python\python.exe SAT\sat environ SALOME-master
+SALOME-master\W64\Python\python.exe SAT\sat launcher SALOME-master
+```
+
+8. Prepare SALOME sources
+```powershell
+cd %SALOME_WORKSPACE%
+SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows
 ```
 To prepare only SALOME modules, run:
 ```powershell
 cd %SALOME_WORKSPACE%
-python SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows --properties "is_SALOME_module:yes"
+SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows --properties "is_SALOME_module:yes"
 ```
 
 To prepare only one SALOME module e.g. SHAPER, run:
 ```powershell
 cd %SALOME_WORKSPACE%
-python SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows -p SHAPER
+SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows -p SHAPER
 ```
 You can also prepare the sources for several modules, to do this, add the list of modules separated by commas. For instance, to prepare SHAPER and SMESH, run:
 ```powershell
 cd %SALOME_WORKSPACE%
-python SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows -p SHAPER,SMESH
+SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows -p SHAPER,SMESH
 ```
 
-ix. To compile one SALOME module, run:
+9. To compile one SALOME module, run:
 ```powershell
 cd %SALOME_WORKSPACE%
-python SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER --clean_all
+SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER --clean_all
 ```
 
 To compile several SALOME modules, run:
 ```powershell
 cd %SALOME_WORKSPACE%
-python SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER,SMESH --clean_all
+SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER,SMESH --clean_all
 ```
 
 ### Debugging SALOME on Windows operating system
 
-We recommand to use either Qt Creator or Visual Code which ease the debugging. As done for Linux, attach to the MSVC debugger, the process ``SALOME_Session_NoServer.exe``.
+We recommand to use either Qt Creator or Visual Code which ease the debugging process. As done for Linux, attach to the MSVC debugger, the process ``SALOME_Session_NoServer.exe``.
 
-Compiling the entire SALOME application is tedious, thus, as an alternative, you can compile SALOME modules in Release mode with debug symbols.
+Compiling the entire SALOME application is tedious, thus, as an alternative, you can compile SALOME modules in Release mode with debug symbols. To do this, edit the application configuration file and set cmake_build_type to ``ReleaseWithDebInfo``. Then recompile the module, e.g. SHAPER:
 
+```powershell
+cd %SALOME_WORKSPACE%
+SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER --clean_all
+```
 
+Visual C++ solutions are available in: ``SALOME-master\BUILD\SHAPER``.
 
-
-
-
-
-
-
-
-
+Log files associated to the compilation are available in: ``SALOME-master\LOGS\SHAPER``.
