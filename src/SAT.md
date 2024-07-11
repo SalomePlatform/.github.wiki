@@ -215,8 +215,8 @@ cd %SALOME_WORKSPACE%
 
 ```powershell
 cd %SALOME_WORKSPACE%
-SALOME-master\W64\Python\python.exe SAT\sat environ SALOME-master
-SALOME-master\W64\Python\python.exe SAT\sat launcher SALOME-master
+SALOME-master\W64\Python\python.exe SAT\sat environ SALOME-master-windows
+SALOME-master\W64\Python\python.exe SAT\sat launcher SALOME-master-windows
 ```
 
 8. Prepare SALOME sources
