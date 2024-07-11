@@ -193,7 +193,7 @@ cd %SALOME_WORKSPACE%
 SALOME-master\W64\Python\python.exe SAT\sat config --list
 ```
 
-6. Fix several paths. To do this, download this Batch script [install_bin.bat](https://github.com/SalomePlatform/.github/wiki/scripts/install_bin.bat.txt) and execute it in `%SALOME_WORKSPACE%`. This script is distributed with SALOME archive.
+6. Fix several paths. To do this, download this Batch script [install_bin.bat](https://github.com/SalomePlatform/.github/wiki/src/scripts/install_bin.bat.txt) and execute it in `%SALOME_WORKSPACE%`. This script is distributed with SALOME archive.
 
 ```powershell
 cd %SALOME_WORKSPACE%
