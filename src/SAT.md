@@ -198,14 +198,14 @@ SALOME-master\W64\Python\python.exe SAT\sat config --list
 cd %SALOME_WORKSPACE%
 call install_bin.bat --application SALOME-master
 ```
-The ``install_bin.bat`` script will simply parse all files and fix path to the one in use.
+The [install_bin.bat](https://github.com/SalomePlatform/.github/wiki/src/scripts/install_bin.bat.txt) script will simply parse all files and fix path to the one in use.
 
-Note that you can also use ``install_bin.bat`` script to do steps 2 to 4
+Note that you can also use the [install_bin.bat](https://github.com/SalomePlatform/.github/wiki/src/scripts/install_bin.bat.txt) script to do steps 2 to 4
   ```powershell
 cd %SALOME_WORKSPACE%
   call install_bin.bat --clone-sat --application SALOME-master
   ```
-The script ``install_bin.bat`` implements a series of options. To list the available options, run:
+The script [install_bin.bat](https://github.com/SalomePlatform/.github/wiki/src/scripts/install_bin.bat.txt) implements a series of options. To list the available options, run:
   ```powershell
 cd %SALOME_WORKSPACE%
   call install_bin.bat --help
