@@ -222,35 +222,35 @@ SALOME-master\W64\Python\python.exe SAT\sat launcher SALOME-master
 8. Prepare SALOME sources
 ```powershell
 cd %SALOME_WORKSPACE%
-SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows
+SALOME-master\W64\Python\python.exe SAT\sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows
 ```
 To prepare only SALOME modules, run:
 ```powershell
 cd %SALOME_WORKSPACE%
-SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows --properties "is_SALOME_module:yes"
+SALOME-master\W64\Python\python.exe SAT\sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows --properties "is_SALOME_module:yes"
 ```
 
 To prepare only one SALOME module e.g. SHAPER, run:
 ```powershell
 cd %SALOME_WORKSPACE%
-SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows -p SHAPER
+SALOME-master\W64\Python\python.exe SAT\sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows -p SHAPER
 ```
 You can also prepare the sources for several modules, to do this, add the list of modules separated by commas. For instance, to prepare SHAPER and SMESH, run:
 ```powershell
 cd %SALOME_WORKSPACE%
-SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows -p SHAPER,SMESH
+SALOME-master\W64\Python\python.exe SAT\sat -o "APPLICATION.properties.git_server='github'"  prepare SALOME-master-windows -p SHAPER,SMESH
 ```
 
 9. To compile one SALOME module, run:
 ```powershell
 cd %SALOME_WORKSPACE%
-SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER --clean_all
+SALOME-master\W64\Python\python.exe SAT\sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER --clean_all
 ```
 
 To compile several SALOME modules, run:
 ```powershell
 cd %SALOME_WORKSPACE%
-SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER,SMESH --clean_all
+SALOME-master\W64\Python\python.exe SAT\sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER,SMESH --clean_all
 ```
 
 ### Debugging SALOME on Windows operating system
@@ -261,7 +261,7 @@ Compiling the entire SALOME application is tedious, thus, as an alternative, you
 
 ```powershell
 cd %SALOME_WORKSPACE%
-SALOME-master\W64\Python\python.exe SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER --clean_all
+SALOME-master\W64\Python\python.exe SAT\sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-windows -p SHAPER --clean_all
 ```
 
 Visual C++ solutions are available in: ``SALOME-master\BUILD\SHAPER``.
