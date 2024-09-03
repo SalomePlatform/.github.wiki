@@ -1,9 +1,9 @@
 ## How to compile SALOME with SAT ?
-Building and compiling SALOME is made more convenient with the SALOME  Tool (SAT). SAT, developed in Python, offers a universal and unified  solution for preparing, compiling, and packaging the various components  of SALOME.
+Building and compiling SALOME is made more convenient with the SALOME  Tool (SAT). SAT, developed in Python, offers a universal and unified  solution to prepare, compile, and package the various components  of SALOME.
 
 
 
-Currently, following Linux and Windows distributions are supported.
+Currently, the following Linux and Windows distributions are supported.
 
 <center>
     <table border=1>
@@ -21,7 +21,7 @@ Currently, following Linux and Windows distributions are supported.
         <td>Debian</td><td>10, 11, 12</td><td>DB10, DB11, DB12</td>
        </tr>
        <tr>
-         <td>Ubuntu</td><td>20.04, 22.04</td><td>UB20.04, UB22.04</td>
+         <td>Ubuntu</td><td>20.04, 22.04, 24.04</td><td>UB20.04, UB22.04, UB24.04</td>
        </tr>
        <tr>
          <td>Fedora</td><td>32,34,36,38</td><td>FD32, FD34, FD36, FD38</td>
