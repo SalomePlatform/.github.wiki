@@ -110,9 +110,27 @@ cd $SALOME_WORKSPACE
 SALOME-master-native-<PLATFORM TAG>/salome
 ```
 
-10. Check consistency, by running in a SALOME session:
+10. Launch SALOME and type in the python prompt :
 ```python
 import salome_test
+```
+This command line will run several basic tests.
+
+11. In addition, run a series of SALOME tests as follows.
+
+To view the list of available tests, run:
+```bash
+SALOME-master-native-<PLATFORM TAG>/salome test -N
+```
+
+To run tests about KERNEL module only, type:
+```bash
+SALOME-master-native-<PLATFORM TAG>/salome test -R KERNEL
+```
+
+To run tests about SHAPER module only, type:
+```bash
+SALOME-master-native-<PLATFORM TAG>/salome test -R SHAPER
 ```
 
 ### Compiling a SALOME module in Debug mode
