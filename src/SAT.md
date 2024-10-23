@@ -149,6 +149,7 @@ SAT/sat -o "APPLICATION.properties.git_server='github'" -o  compile SALOME-maste
 ```bash
 cd $SALOME_WORKSPACE
 SAT/sat -o "APPLICATION.properties.git_server='github'"environ SALOME-master-native 
+source SALOME-master-native-<PLATFORM TAG>/env_build.sh
 cd SALOME-master-native-<PLATFORM TAG>/BUILD/SHAPER
 make -j$(nproc)
 make install
@@ -185,9 +186,9 @@ To build SALOME on Windows, a certain number of prerequisites need to be met.
 
 Then, you need to proceed as follows:
 
-1. retrieve the latest SALOME official Windows distribution. Below, we illustrate the approach with ``SALOME-master.zip``, while the same recipe applies to any SALOME Windows installation like e.g. ``SALOME-9.12.0``.
+1. retrieve the latest SALOME official Windows distribution. Below, we illustrate the approach with ``SALOME-master.zip``, while the same recipe applies to any SALOME Windows installation like e.g. ``SALOME-9.13.0.zip`` which can be downloaded from the SALOME platform official download page.
 
-2. Extract it to a directory like e.g. ``C:\S\SALOME-master``
+2. Extract ``SALOME-master.zip`` to a directory like e.g. ``C:\S\SALOME-master``
 
 3. clone ``SAT`` and ``SAT_SALOME``:
 ```powershell
