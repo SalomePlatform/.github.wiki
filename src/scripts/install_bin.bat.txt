@@ -170,21 +170,39 @@ set replaceStr=%newStr%
 set /A IPATCH=IPATCH+1
 echo INFO: [%IPATCH%/%NPATCHES%] replacing %searchStr% with %replaceStr% . Be patient...
 cd %CURRENT_DIRECTORY%
-powershell -Command "Get-ChildItem %CURRENT_DIRECTORY%\%SAT_APPLICATION_NAME% -Recurse -Include \"*.bat\",\"*.py\",\"*.pyconf\" | ForEach-Object { (Get-Content $_.FullName) | ForEach-Object { $_ -replace [regex]::Escape(\"%searchStr%\"), \"%replaceStr%\" } | Set-Content $_.FullName }"
+powershell -Command "Get-ChildItem %CURRENT_DIRECTORY%\%SAT_APPLICATION_NAME% -Recurse -Include \"*.cmake\",\"*.bat\",\"*.py\",\"*.pyconf\",\"*.xml\" | ForEach-Object { (Get-Content $_.FullName) | ForEach-Object { $_ -replace [regex]::Escape(\"%searchStr%\"), \"%replaceStr%\" } | Set-Content $_.FullName }"
 
 set searchStr=%oldStr:\=\\%
 set replaceStr=%newStr:\=\\%
 set /A IPATCH=IPATCH+1
 echo INFO: [%IPATCH%/%NPATCHES%] replacing %searchStr% with %replaceStr% . Be patient...
 cd %CURRENT_DIRECTORY%
-powershell -Command "Get-ChildItem %CURRENT_DIRECTORY%\%SAT_APPLICATION_NAME% -Recurse -Include \"*.pyconf\" | ForEach-Object { (Get-Content $_.FullName) | ForEach-Object { $_ -replace [regex]::Escape(\"%searchStr%\"), \"%replaceStr%\" } | Set-Content $_.FullName }"
+powershell -Command "Get-ChildItem %CURRENT_DIRECTORY%\%SAT_APPLICATION_NAME% -Recurse -Include \"*.cmake\",\"*.bat\",\"*.py\",\"*.pyconf\",\"*.xml\" | ForEach-Object { (Get-Content $_.FullName) | ForEach-Object { $_ -replace [regex]::Escape(\"%searchStr%\"), \"%replaceStr%\" } | Set-Content $_.FullName }"
 
 set searchStr=%oldStr:\=/%
 set replaceStr=%newStr:\=/%
 set /A IPATCH=IPATCH+1
 echo INFO: [%IPATCH%/%NPATCHES%] replacing %searchStr% with %replaceStr% . Be patient...
 cd %CURRENT_DIRECTORY%
-powershell -Command "Get-ChildItem %CURRENT_DIRECTORY%\%SAT_APPLICATION_NAME% -Recurse -Include \"*.bat\",\"*.py\",\"*.pyconf\",\"*.cmake\" | ForEach-Object { (Get-Content $_.FullName) | ForEach-Object { $_ -replace [regex]::Escape(\"%searchStr%\"), \"%replaceStr%\" } | Set-Content $_.FullName }"
+powershell -Command "Get-ChildItem %CURRENT_DIRECTORY%\%SAT_APPLICATION_NAME% -Recurse -Include \"*.cmake\",\"*.bat\",\"*.py\",\"*.pyconf\",\"*.xml\" | ForEach-Object { (Get-Content $_.FullName) | ForEach-Object { $_ -replace [regex]::Escape(\"%searchStr%\"), \"%replaceStr%\" } | Set-Content $_.FullName }"
+
+REM
+REM Special treatment for Sphinx
+REM
+echo INFO: retrieve the version in use for Sphinx
+set SPHINX_VERSION=
+cd %CURRENT_DIRECTORY%
+for /f %%a in ('powershell -Command "$SphinxVersion = Get-Content %CURRENT_DIRECTORY%\%SAT_APPLICATION_NAME%\W64\Python\sat-config-Sphinx.pyconf| Select-Object -First 1; if ($SphinxVersion -match 'Sphinx\s*:\s*''([\d\.]+)''') { echo $matches[1] }"') do set SPHINX_VERSION=%%a
+
+if not defined SPHINX_VERSION (
+  echo WARNING: COULD not extract Sphinx version from %CURRENT_DIRECTORY%\%SAT_APPLICATION_NAME%\Python\sat-config-Sphinx.pyconf
+  echo WARNING: Please check the content of this file and set SPHINX_VERSION variable accordingly
+  set SPHINX_VERSION=3.5.4
+  echo WARNING: Default value set to %SPHINX_VERSION%
+)
+
+echo INFO: installing Sphinx version %SPHINX_VERSION%
+%CURRENT_DIRECTORY%\%SAT_APPLICATION_NAME%\W64\python\python.exe -m pip install --force-reinstall   Sphinx==%SPHINX_VERSION% --no-deps
 
 REM
 REM Clone products if any
