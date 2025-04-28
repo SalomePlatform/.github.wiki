@@ -92,7 +92,7 @@ Previous steps are summarised below:
     make -j $(nproc)
 
     # 10) move libSalomeMeshGemsKeyGenerator.so to its final location
-    mv SalomeMeshGemsKeygenerator.so  /LICENSES/ SalomeMeshGemsKeygenerator-2.15.1-UB24.04.so
+    mv SalomeMeshGemsKeygenerator.so  /LICENSES/SalomeMeshGemsKeygenerator-2.15.1-UB24.04.so
     
     # 11) Edit SALOME launcher and fix path to the generated License reader.    
 
