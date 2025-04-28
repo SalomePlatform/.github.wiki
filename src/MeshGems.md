@@ -46,11 +46,11 @@ To generate the SALOME MeshGems Key Generator on a Linux system, follow these st
  - copy the shared object file: ``SalomeMeshGemsKeyGenerator.so`` to its final location;
  
  - Edit SALOME launcher file and fix path to ``SalomeMeshGemsKeygenerator.so`` file (search for DASSAULT in file ``salome``).
- 
-> [!TIP]
-> The approach holds for any Linux distribution and has been extensively tested on various Linux distributions.
 
-- A more complete description about the following command lines is discussed at this link: [SAT](https://github.com/SalomePlatform/.github/wiki/SAT).
+The approach holds for any Linux distribution and has been extensively tested on various Linux distributions.
+
+> [!TIP]
+> A more complete description about the following command lines is discussed at this link: [SAT](https://github.com/SalomePlatform/.github/wiki/SAT).
 
 Previous steps are summarised below:
 
@@ -195,4 +195,8 @@ The process for building the SALOME MeshGems Key Generator library on Windows cl
     ```
 
 - Finally, type ``exit`` to exit the SALOME context session.
+
+
+> [!TIP]
+> If you need some additional information about SAT and its usage on Windows and Linux, visit this link: [SAT](https://github.com/SalomePlatform/.github/wiki/SAT).
 
