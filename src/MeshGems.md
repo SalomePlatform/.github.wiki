@@ -153,7 +153,7 @@ The process for building the SALOME MeshGems Key Generator library on Windows cl
 - Set up the SALOME runtime environment so that all prerequisites shipped with SALOME are accessible:
 
   ```shell
-  call SALOME-master\W64\Python\python.exe SALOME-master\salome context SALOME-master-windows
+  call SALOME-master\W64\Python\python.exe SALOME-master\salome context
   ```
 
 - To compile ``MGKeyGen``, use the following command lines:
