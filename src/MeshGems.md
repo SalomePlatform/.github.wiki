@@ -17,12 +17,12 @@ In SALOME, the MeshGems meshers are accessed in two manners:
 
 The first approach uses the ``SPATIAL_LICENSE`` environment variable described previously.
 
-The second approach requires developing a robust interface to MeshGems, refered to in this note as the MeshGems Key Generator.
+The second approach requires developing a robust interface to MeshGems, refered to in this note as the MeshGems Key Generator or MGKeyGen.
 
 The following sections describe how to obtain the source code for this interface and how to build and use it within the SALOME Platform environment for both Linux and Windows operating systems.
 
 > [!IMPORTANT]
->  The method described below has been extensively tested. Nevertheless, if you encounter any issues or have suggestions for improvement, please feel free to open a GitHub issue or use the contact form to reach the SALOME developers.
+>  The method described below has been extensively tested. Nevertheless, if you encounter any issue or have suggestions for improvement, please feel free to open a GitHub issue or use the contact form to reach the SALOME developers.
 
 ### How can I get the SALOME MeshGems Key Generator sources ?
 
