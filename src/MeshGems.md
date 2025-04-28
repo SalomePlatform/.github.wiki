@@ -3,9 +3,9 @@
 
 The SMESH module within SALOME offers a user-friendly interface to various mesh generators, including the robust MeshGems suite.
 
-MeshGems is a proprietary software, originally developed by DISTENE, before the company was acquired by Dassault Systèmes in 2021.
+MeshGems is a proprietary software, originally developed by DISTENE S.A.S, before the company was acquired by [Dassault Systèmes](https://www.3ds.com)  in 2021.
 
-SALOME version 9.14 includes the necessary MeshGems 2.15 binaries and libraries. However, activating and using the MeshGems components requires a valid license.
+SALOME includes the necessary MeshGems binaries and libraries, currently version 2.15. However, activating and using the MeshGems components requires a valid license.
 
 You can inquire about obtaining a license through the 3D Precise Mesh page on the Spatial Corp website: [3D Precise Mesh Information](https://www.spatial.com/solutions/3d-meshing/3d-precise-mesh).
 
