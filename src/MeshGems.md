@@ -17,40 +17,40 @@ In SALOME, the MeshGems meshers are accessed in two manners:
 
 The first approach uses the ``SPATIAL_LICENSE`` environment variable described previously.
 
-The second approach requires developing a robust interface to MeshGems, refered to in this note as the MeshGems License Interface.
+The second approach requires developing a robust interface to MeshGems, refered to in this note as the MeshGems Key Generator.
 
 The following sections describe how to obtain the source code for this interface and how to build and use it within the SALOME Platform environment for both Linux and Windows operating systems.
 
 > [!IMPORTANT]
 >  The method described below has been extensively tested. Nevertheless, if you encounter any issues or have suggestions for improvement, please feel free to open a GitHub issue or use the contact form to reach the SALOME developers.
 
-### How can I get the SALOME MeshGems License Interface sources ?
+### How can I get the SALOME MeshGems Key Generator sources ?
 
-The source code for the SALOME MeshGems License Interface activator is not publicly available but can be provided upon request using the contact form accessible via this link: [SALOME contact form](https://www.salome-platform.org/?page_id=2430).
+The source code for the SALOME MeshGems Key Generator is not publicly available but can be provided upon request using the contact form accessible via this link: [SALOME contact form](https://www.salome-platform.org/?page_id=2430).
 
 In the subsequent sections of this note, we will describe how to build the library for both Linux and Windows operating systems.
 
 
-### How do I build SALOME MeshGems License Interface on Linux ?
+### How do I build SALOME MeshGems Key Generator on Linux ?
 
-To generate the SALOME MeshGems License reader on a Linux system, follow these steps:
+To generate the SALOME MeshGems Key Generator on a Linux system, follow these steps:
 
  - Download SALOME Platform executable from its official page at this [link](https://www.salome-platform.org/?page_id=2430);
  
  - Extract SALOME and setup development mode as described below in the case of SALOME-master for Ubuntu 24.04 distribution;
  
- - Extract MGKeyGen archive to any directory;
+ - Extract the MGKeyGen archive to any directory;
  
- - Compile MGKeyGen;
+ - Compile the MGKeyGen sources;
  
  - copy the shared object file: ``SalomeMeshGemsKeyGenerator.so`` to its final location;
  
  - Edit SALOME launcher file and fix path to ``SalomeMeshGemsKeygenerator.so`` file (search for DASSAULT in file ``salome``).
  
 > [!TIP]
-> The approach holds for any Linux distribution.
+> The approach holds for any Linux distribution and has been extensively tested on various Linux distributions.
 
-- An extended description about the following command lines is discussed at this link: [SAT](https://github.com/SalomePlatform/.github/wiki/SAT).
+- A more complete description about the following command lines is discussed at this link: [SAT](https://github.com/SalomePlatform/.github/wiki/SAT).
 
 Previous steps are summarised below:
 
@@ -101,7 +101,7 @@ Previous steps are summarised below:
 
  ```
 
-- To verify that the license is fully functional, run the SALOME non-regression tests that use these MeshGems meshers.
+- To verify that the MeshGems Key Generator library is fully functional, run the SALOME non-regression tests that use these MeshGems meshers.
 
   ```shell
 
@@ -114,9 +114,9 @@ Previous steps are summarised below:
   SALOME-master-native-UB24.04/salome test -L "HYBRIDPLUGIN|GHS3DPLUGIN|HexoticPLUGIN"
   ```
 
-###  How do I build SALOME MeshGems License Interface on Windows ?
+###  How do I build SALOME MeshGems Key Generator on Windows ?
 
-The process for building the SALOME MeshGems License interface library on Windows closely mirrors the procedure previously outlined for Linux. Launch a ``CMD`` terminal and follow these steps:
+The process for building the SALOME MeshGems Key Generator library on Windows closely mirrors the procedure previously outlined for Linux. Launch a ``CMD`` terminal and follow these steps:
 
 - Define a working directory, e.g ``C:\S``.
 
@@ -176,7 +176,7 @@ The process for building the SALOME MeshGems License interface library on Window
 
 - then edit the ``SALOME-master\salome`` file and correct the path to the DLL (look for DASSAULT).
 
-- Finally, run the dedicated SALOME non-regression tests to confirm the generated license is fully functional as follows:
+- Finally, run the dedicated SALOME non-regression tests to confirm the generated MeshGems Key Generator DLL is fully functional as follows:
 
   - MeshGems 2D-mesher non regression tests:
     ```shell
