@@ -26,7 +26,7 @@ The following sections describe how to obtain the source code for this interface
 
 ### How can I get the SALOME MeshGems Key Generator sources ?
 
-The source code for the SALOME MeshGems Key Generator is not publicly available but can be provided upon request using the contact form accessible via this link: [SALOME contact form](https://www.salome-platform.org/?page_id=2430).
+The source code for the SALOME MeshGems Key Generator is not publicly available but can be provided upon request using the contact form at this link: [SALOME contact form](https://www.salome-platform.org/?page_id=1310).
 
 In the subsequent sections of this note, we will describe how to build the library for both Linux and Windows operating systems.
 
@@ -35,7 +35,7 @@ In the subsequent sections of this note, we will describe how to build the libra
 
 To generate the SALOME MeshGems Key Generator on a Linux system, follow these steps:
 
- - Download SALOME Platform executable from its official page at this [link](https://www.salome-platform.org/?page_id=2430);
+ - Download SALOME Platform executable from its official page [link](https://www.salome-platform.org/?page_id=2430);
  
  - Extract SALOME and setup development mode as described below in the case of SALOME-master for Ubuntu 24.04 distribution;
  
