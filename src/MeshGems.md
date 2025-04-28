@@ -46,8 +46,8 @@ In the subsequent sections of this note, we will describe how to build the libra
  
  - Edit SALOME launcher file and fix path to ``SalomeMeshGemsKeygenerator.so`` file (search for DASSAULT in file ``salome``).
  
- [!TIP]
-  The approach holds for any Linux distribution.
+> [!TIP]
+> The approach holds for any Linux distribution.
 
 - An extended description about the following command lines is discussed at this link: [SAT](https://github.com/SalomePlatform/.github/wiki/SAT).
 
@@ -144,8 +144,8 @@ The process for building the SALOME MeshGems License interface library on Window
   call "C:\Program Files\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat" x64
   ```
 
-  [!TIP]
-If using Microsoft Visual Studio 2019 or 2022, replace ``2017`` with your version number (2019 or 2022) in the previous command line.
+> [!TIP]
+> If using Microsoft Visual Studio 2019 or 2022, replace ``2017`` with your version number (2019 or 2022) in the previous command line.
 
 - Extract MGKeyGen archive to ``%SALOME_WORKSPACE%``.
 
