@@ -163,11 +163,11 @@ The process for building the SALOME MeshGems Key Generator library on Windows cl
 
   REM use cmake to generate all relevant files to compile MGKeyGen
 
-  %SALOME_WORKSPACE\SALOME-master\W64\Pcmake\bin\cmake.exe -DCMAKE_BUILD_TYPE=Release -DCMAKE_BUILD_PLATFORM=x64 -DMG_OEM_LICENSE_HEADER=<path to the license file provided by 3DS> .
+  %SALOME_WORKSPACE\SALOME-master\W64\cmake\bin\cmake.exe -DCMAKE_BUILD_TYPE=Release -DCMAKE_BUILD_PLATFORM=x64 -DMG_OEM_LICENSE_HEADER=<path to the license file provided by 3DS> .
 
   REM compile
 
-  %SALOME_WORKSPACE\SALOME-master\W64\Pcmake\bin\cmake.exe --build .
+  %SALOME_WORKSPACE\SALOME-master\W64\cmake\bin\cmake.exe --build .
   ```
 
   The build command, will generate a dynamic Link-Library (DLL) named ``libSalomeMeshGemsKeyGenerator.dll`` in subdirectory: ``src\x86\Release``.
