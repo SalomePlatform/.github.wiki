@@ -172,9 +172,11 @@ The process for building the SALOME MeshGems Key Generator library on Windows cl
 
   The build command, will generate a dynamic Link-Library (DLL) named ``libSalomeMeshGemsKeyGenerator.dll`` in subdirectory: ``src\x86\Release``.
 
+- Type ``exit`` to exit the SALOME context session.
+
 - Move the generated DLL to its final location;
 
-- then edit the ``SALOME-master\salome`` file and correct the path to the DLL (look for DASSAULT).
+- Then edit the ``SALOME-master\salome`` file and correct the path to the DLL (look for DASSAULT).
 
 - Finally, run the dedicated SALOME non-regression tests to confirm the generated MeshGems Key Generator DLL is fully functional as follows:
 
@@ -193,9 +195,6 @@ The process for building the SALOME MeshGems Key Generator library on Windows cl
     REM test MeshGems 3D Meshers
     SALOME-master\W64\Python\python.exe SALOME-master\salome test -L "HYBRIDPLUGIN|GHS3DPLUGIN|HexoticPLUGIN"
     ```
-
-- Finally, type ``exit`` to exit the SALOME context session.
-
 
 > [!TIP]
 > If you need some additional information about SAT and its usage on Windows and Linux, visit this link: [SAT](https://github.com/SalomePlatform/.github/wiki/SAT).
