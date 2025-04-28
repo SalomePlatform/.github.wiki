@@ -1,5 +1,8 @@
 
-In this wiki, we gather a series of helpful notes aimed to ease the development of new features in SALOME by community
+In this wiki, we gather a series of helpful notes aimed to ease the development of new features in SALOME by community.
+
+We welcome contributions from SALOME community to thes notes as well.
 
 1. [Compile SALOME with SAT](https://github.com/SalomePlatform/.github/wiki/SAT)
 2. [Cross compiling MEDCOUPLING with MSYS2](https://github.com/SalomePlatform/.github/wiki/MEDCOUPLING)
+3. [How to generate MeshGems License library](https://github.com/SalomePlatform/.github/wiki/MeshGems)

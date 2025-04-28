@@ -28,7 +28,7 @@ function __PARSE_OPTIONS__(){
     done
 }
 
-function ___GET_PREREQUISITES_LIST_(){
+function ___GET_PREREQUISITES_LIST__(){
     local F=$DEPENDENCIES_FILE
 	  mkdir -p /tmp/$LOGNAME
 	  rm -f $F
@@ -94,7 +94,7 @@ EOF
 function __main__() {
     __PARSE_OPTIONS__ $@
     local LIST_OF_MISSING_DEPENDENCIES=
-    ___GET_PREREQUISITES_LIST_
+    ___GET_PREREQUISITES_LIST__
     for package in $(cat "${DEPENDENCIES_FILE}"); do
         if $(pacman -Qi $package &>/dev/null); then
             echo -e "\e[92m[🗸] $package is installed \e[39m"
