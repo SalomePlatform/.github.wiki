@@ -3,25 +3,26 @@
 
 The SMESH module within SALOME offers a user-friendly interface to various mesh generators, including the robust MeshGems suite.
 
-MeshGems is a proprietary software, originally developed by DISTENE, before the company was acquired by Dassault Systèmes in 2021. This technology is now also available through Dassault Systèmes' subsidiary, Spatial Corp, marketed as 3D Precise Mesh.
+MeshGems is a proprietary software, originally developed by DISTENE, before the company was acquired by Dassault Systèmes in 2021.
 
 SALOME version 9.14 includes the necessary MeshGems 2.15 binaries and libraries. However, activating and using the MeshGems components requires a valid license.
 
 You can inquire about obtaining a license through the 3D Precise Mesh page on the Spatial Corp website: [3D Precise Mesh Information](https://www.spatial.com/solutions/3d-meshing/3d-precise-mesh).
 
-The license consists of a header file which contents can then be used as one environment variable ``SPATIAL_LICENSE`` to call the MeshGems executables.
+The license consists of a header file which contents can then be used as one environment variable named ``SPATIAL_LICENSE`` when calling the MeshGems executables.
 
 In SALOME, the MeshGems meshers are accessed in two manners:
 - by calling directly the MeshGems executables;
 - by using the MeshGems meshers libraries.
 
-The first approach uses the ``SPATIAL_LICENSE`` environment variable.
+The first approach uses the ``SPATIAL_LICENSE`` environment variable described previously.
 
 The second approach requires developing a robust interface to MeshGems, refered to in this note as the MeshGems License Interface.
 
 The following sections describe how to obtain the source code for this interface and how to build and use it within the SALOME Platform environment for both Linux and Windows operating systems.
 
-The method described below has been extensively tested. Nevertheless, if you encounter any issues or have suggestions for improvement, please feel free to open a GitHub issue or use the contact form to reach the SALOME developers.
+> [!IMPORTANT]
+>  The method described below has been extensively tested. Nevertheless, if you encounter any issues or have suggestions for improvement, please feel free to open a GitHub issue or use the contact form to reach the SALOME developers.
 
 ### How can I get the SALOME MeshGems License Interface sources ?
 
@@ -32,7 +33,7 @@ In the subsequent sections of this note, we will describe how to build the libra
 
 ### How do I build SALOME MeshGems License Interface on Linux ?
 
- To generate the SALOME MeshGems License reader on a Linux system, follow these steps:
+To generate the SALOME MeshGems License reader on a Linux system, follow these steps:
 
  - Download SALOME Platform executable from its official page at this [link](https://www.salome-platform.org/?page_id=2430);
  
