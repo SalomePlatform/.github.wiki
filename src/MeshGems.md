@@ -1,5 +1,5 @@
 
-## Setting 3DS MeshGems in SALOME
+### Setting 3DS MeshGems in SALOME
 
 The SMESH module within SALOME offers a user-friendly interface to various mesh generators, including the robust MeshGems suite.
 
@@ -9,13 +9,13 @@ SALOME includes the necessary MeshGems binaries and libraries, currently version
 
 You can inquire about obtaining a license through the 3D Precise Mesh page on the Spatial Corp website: [3D Precise Mesh Information](https://www.spatial.com/solutions/3d-meshing/3d-precise-mesh).
 
-The license consists of a header file which contents can then be used as one environment variable named ``SPATIAL_LICENSE`` when calling the MeshGems executables.
+The license consists of a header file which contents can then be used to set one environment variable named ``SPATIAL_LICENSE`` when calling the MeshGems executables.
 
 In SALOME, the MeshGems meshers are accessed in two manners:
 - by calling directly the MeshGems executables;
 - by using the MeshGems meshers libraries.
 
-The first approach uses the ``SPATIAL_LICENSE`` environment variable described previously.
+The first approach relies on the ``SPATIAL_LICENSE`` environment variable described previously.
 
 The second approach requires developing a robust interface to MeshGems, refered to in this note as the MeshGems Key Generator or MGKeyGen.
 
@@ -28,7 +28,7 @@ The following sections describe how to obtain the source code for this interface
 
 The source code for the SALOME MeshGems Key Generator is not publicly available but can be provided upon request using the contact form at this link: [SALOME contact form](https://www.salome-platform.org/?page_id=1310).
 
-In the subsequent sections of this note, we will describe how to build the library for both Linux and Windows operating systems.
+In the next sections of this note, we will describe how to build the library for both Linux and Windows operating systems.
 
 
 ### How do I build SALOME MeshGems Key Generator on Linux ?
@@ -92,7 +92,7 @@ Previous steps are summarised below:
     make -j $(nproc)
 
     # 10) move libSalomeMeshGemsKeyGenerator.so to its final location
-    mv SalomeMeshGemsKeygenerator.so  /LICENSES/SalomeMeshGemsKeygenerator-2.15.1-UB24.04.so
+    mv libSalomeMeshGemsKeygenerator.so  /LICENSES/libSalomeMeshGemsKeygenerator-2.15.1-UB24.04.so
     
     # 11) Edit SALOME launcher and fix path to the generated License reader.    
 
@@ -111,7 +111,7 @@ Previous steps are summarised below:
   SALOME-master-native-UB24.04/salome test -R BLSURFPLUGIN
 
   # test MeshGems 3D Meshers
-  SALOME-master-native-UB24.04/salome test -L "HYBRIDPLUGIN|GHS3DPLUGIN|HexoticPLUGIN"
+  SALOME-master-native-UB24.04/salome test -L "HYBRIDPLUGIN|GHS3DPLUGIN"
   ```
 
 ###  How do I build SALOME MeshGems Key Generator on Windows ?
@@ -142,17 +142,18 @@ The process for building the SALOME MeshGems Key Generator library on Windows cl
 - Setup the Microsoft Visual Studio community environment by running:
 
   ```shell
-  call "C:\Program Files\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat" x64
+   call "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat" x64
   ```
 
 > [!TIP]
-> If using Microsoft Visual Studio 2019 or 2022, replace ``2017`` with your version number (2019 or 2022) in the previous command line.
+> The prescription applies also to Visual 2019 and 2022.
 
 - Extract MGKeyGen archive to ``%SALOME_WORKSPACE%``.
 
 - Set up the SALOME runtime environment so that all prerequisites shipped with SALOME are accessible:
 
   ```shell
+  cd %SALOME_WORKSPACE%
   call SALOME-master\W64\Python\python.exe SALOME-master\salome context
   ```
 
@@ -163,14 +164,14 @@ The process for building the SALOME MeshGems Key Generator library on Windows cl
 
   REM use cmake to generate all relevant files to compile MGKeyGen
 
-  %SALOME_WORKSPACE\SALOME-master\W64\cmake\bin\cmake.exe -DCMAKE_BUILD_TYPE=Release -DCMAKE_BUILD_PLATFORM=x64 -DMG_OEM_LICENSE_HEADER=<path to the license file provided by 3DS> .
+  cmake -DCMAKE_BUILD_TYPE=Release -G "Visual Studio 15 2017" -A x64 -DMG_OEM_LICENSE_HEADER=<path to the license file provided by 3DS> .
 
   REM compile
 
-  %SALOME_WORKSPACE\SALOME-master\W64\cmake\bin\cmake.exe --build .
+  msbuild /p:Configuration=Release /p:Platform=x64 ALL_BUILD.vcxproj
   ```
 
-  The build command, will generate a dynamic Link-Library (DLL) named ``libSalomeMeshGemsKeyGenerator.dll`` in subdirectory: ``src\x86\Release``.
+  The build command, will generate a Dynamic Link-Library (DLL) named ``SalomeMeshGemsKeyGenerator.dll`` in subdirectory: ``src\x86\Release``.
 
 - Type ``exit`` to exit the SALOME context session.
 
@@ -193,7 +194,7 @@ The process for building the SALOME MeshGems Key Generator library on Windows cl
     cd %SALOME_WORKSPACE%
    
     REM test MeshGems 3D Meshers
-    SALOME-master\W64\Python\python.exe SALOME-master\salome test -L "HYBRIDPLUGIN|GHS3DPLUGIN|HexoticPLUGIN"
+    SALOME-master\W64\Python\python.exe SALOME-master\salome test -L "HYBRIDPLUGIN|GHS3DPLUGIN"
     ```
 
 > [!TIP]
