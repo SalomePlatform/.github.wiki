@@ -43,9 +43,9 @@ To generate the SALOME MeshGems Key Generator on a Linux system, follow these st
  
  - Compile the MGKeyGen sources;
  
- - copy the shared object file: ``SalomeMeshGemsKeyGenerator.so`` to its final location;
+ - copy the shared object file: ``libSalomeMeshGemsKeyGenerator.so`` to its final location;
  
- - Edit SALOME launcher file and fix path to ``SalomeMeshGemsKeygenerator.so`` file (search for DASSAULT in file ``salome``).
+ - Edit SALOME launcher file and fix path to ``libSalomeMeshGemsKeygenerator.so`` file (search for DASSAULT in file ``salome``).
 
 The approach holds for any Linux distribution and has been extensively tested on various Linux distributions.
 
