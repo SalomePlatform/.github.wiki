@@ -88,7 +88,9 @@ This command will:
 - exclude closed-source sources
 - patch sources if required.
 
-**Note** that you can target permanently GitHub repository by editing the SALOME-master-native.pyconf file and set git_server to github
+> [!TIP]
+> that you can target permanently GitHub repository by editing the SALOME-master-native.pyconf file and set git_server to github
+>
 
 7. Compile SALOME by running:
 ```bash
@@ -219,7 +221,9 @@ call install_bin.bat --application SALOME-master
 ```
 The [install_bin.bat](https://github.com/SalomePlatform/.github/wiki/src/scripts/install_bin.bat.txt) script will simply parse all files and fix path to the one in use.
 
-Note that you can also use the [install_bin.bat](https://github.com/SalomePlatform/.github/wiki/src/scripts/install_bin.bat.txt) script to do steps 2 to 4
+> [!TIP]
+> you can also use the [install_bin.bat](https://github.com/SalomePlatform/.github/wiki/src/scripts/install_bin.bat.txt) script to do steps 2 to 4
+
   ```powershell
 cd %SALOME_WORKSPACE%
   call install_bin.bat --clone-sat --application SALOME-master
