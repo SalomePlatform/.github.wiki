@@ -18,16 +18,16 @@ Currently, the following Linux and Windows distributions are supported.
         <body>
             <tr>
                 <td rowspan=4>Linux</td>
-        <td>Debian</td><td>10, 11, 12</td><td>DB10, DB11, DB12</td>
+        <td>Debian</td><td>9, 10, 11, 12, 13</td><td>DB09, DB10, DB11, DB12, DB13</td>
        </tr>
        <tr>
-         <td>Ubuntu</td><td>20.04, 22.04, 24.04</td><td>UB20.04, UB22.04, UB24.04</td>
+         <td>Ubuntu</td><td>22.04, 24.04</td><td>UB22.04, UB24.04</td>
        </tr>
        <tr>
-         <td>Fedora</td><td>32,34,36,38,40</td><td>FD32, FD34, FD36, FD38, FD40</td>
+         <td>Fedora</td><td>38,40, 42</td><td>FD38, FD40, FD42</td>
        </tr>
        <tr>
-         <td>Centos, Rocky</td><td>7, 8, 9</td><td>CO7, CO8, CO9</td>
+         <td>Centos, Rocky</td><td>7, 8, 9, 10</td><td>CO7, CO8, CO9, CO10</td>
        </tr>
        <tr>
          <td rowspan=4 colspan=2>Windows</td>
