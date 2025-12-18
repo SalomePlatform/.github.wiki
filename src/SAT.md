@@ -113,9 +113,15 @@ SALOME-master-native-<PLATFORM TAG>/salome
 ```
 
 10. Launch SALOME and type in the python prompt :
-```python
-import salome_test
-```
+
+   - for SALOME version master:
+   ```python
+   from salome.kernel import salome_test
+   ```
+   - for SALOME versions up to 9.15.0:
+   ```python
+   import salome_test
+   ```
 This command line will run several basic tests.
 
 11. In addition, run a series of SALOME tests as follows.
@@ -184,7 +190,7 @@ SALOME-master-native-<PLATFORM TAG>/salome
 ## Building SALOME on Windows
 To build SALOME on Windows, a certain number of prerequisites need to be met.
 - [git](https://gitforwindows.org/) needs to be installed
-- [visual Studio C++ 2017 or 2019](https://visualstudio.microsoft.com/vs/older-downloads/)
+- [visual Studio C++ 2019](https://visualstudio.microsoft.com/vs/older-downloads/)
 
 Then, you need to proceed as follows:
 
