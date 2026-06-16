@@ -97,7 +97,7 @@ This command will:
 cd $SALOME_WORKSPACE
 SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-native --clean_all
 ```
-> [!TIP]
+> [!NOTE]
 > For each product `P`, the compilation log messages are saved in ``SALOME-master-native-<PLATFORM TAG>/P``.
 > For instance, on Ubuntu 24.04, ``ParaView`` compilation log file is saved in ``SALOME-master-native-UB24.04/LOGS/ParaView/script``.
 
