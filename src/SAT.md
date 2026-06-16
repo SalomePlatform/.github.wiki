@@ -89,7 +89,7 @@ This command will:
 - patch sources if required.
 
 > [!TIP]
-> that you can target permanently GitHub repository by editing the SALOME-master-native.pyconf file and set git_server to github
+> you can target permanently GitHub repository by editing the SALOME-master-native.pyconf file and set git_server to github
 >
 
 7. Compile SALOME by running:
@@ -97,6 +97,13 @@ This command will:
 cd $SALOME_WORKSPACE
 SAT/sat -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-native --clean_all
 ```
+> [!TIP]
+> For each product `P`, the compilation log messages are saved in ``SALOME-master-native-<PLATFORM TAG>/P``.
+> For instance, on Ubuntu 24.04, ``ParaView`` compilation log file is saved in ``SALOME-master-native-UB24.04/LOGS/ParaView/script``.
+
+> [!TIP]
+> You can print the compilation logs directly to the terminal by running SAT with the `-t` option.
+> Example: ``SAT/sat -t -o "APPLICATION.properties.git_server='github'"  compile SALOME-master-native --clean_all``
 
 8. Generate an environment script in bash and a SALOME launcher
 ```bash
