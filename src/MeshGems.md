@@ -12,7 +12,7 @@ You can inquire about obtaining a license through the 3D Precise Mesh page on th
 The license consists of a header file which contents can then be used to set one environment variable named ``SPATIAL_LICENSE`` when calling the MeshGems executables.
 
 > [!WARNING]
->  Ensure that you request à MeshGems license version that is compatible with **MeshGems 2.15**.
+>  Ensure that you request a MeshGems license version that is compatible with **MeshGems 2.15**.
 >  
 
 In SALOME, the MeshGems meshers are accessed in two manners:
@@ -175,7 +175,7 @@ The process for building the SALOME MeshGems Key Generator library on Windows cl
   msbuild /p:Configuration=Release /p:Platform=x64 ALL_BUILD.vcxproj
   ```
 
-  The build command, will generate a Dynamic Link-Library (DLL) named ``SalomeMeshGemsKeyGenerator.dll`` in subdirectory: ``src\x86\Release``.
+  The build command, will generate a Dynamic Link-Library (DLL) named ``SalomeMeshGemsKeyGenerator.dll`` in subdirectory: ``src\Release``.
 
 - Type ``exit`` to exit the SALOME context session.
 
@@ -202,5 +202,5 @@ The process for building the SALOME MeshGems Key Generator library on Windows cl
     ```
 
 > [!TIP]
-> If you need some additional information about SAT and its usage on Windows and Linux, visit this link: [SAT](https://github.com/SalomePlatform/.github/wiki/SAT).
+> If you need some additional information about SAT and its usage on Windows or Linux, visit this link: [SAT](https://github.com/SalomePlatform/.github/wiki/SAT).
 
