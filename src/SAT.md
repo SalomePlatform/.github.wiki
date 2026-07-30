@@ -24,7 +24,7 @@ Currently, the following Linux and Windows distributions are supported.
          <td>Ubuntu</td><td>22.04, 24.04, 26.04</td><td>UB22.04, UB24.04, UB26.04</td>
        </tr>
        <tr>
-         <td>Fedora</td><td>38,40, 42? 44</td><td>FD38, FD40, FD42, FD44</td>
+         <td>Fedora</td><td>38, 40, 42, 44</td><td>FD38, FD40, FD42, FD44</td>
        </tr>
        <tr>
          <td>Centos, Rocky</td><td>7, 8, 9, 10</td><td>CO7, CO8, CO9, CO10</td>
