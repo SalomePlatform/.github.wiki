@@ -21,10 +21,10 @@ Currently, the following Linux and Windows distributions are supported.
         <td>Debian</td><td>9, 10, 11, 12, 13</td><td>DB09, DB10, DB11, DB12, DB13</td>
        </tr>
        <tr>
-         <td>Ubuntu</td><td>22.04, 24.04</td><td>UB22.04, UB24.04</td>
+         <td>Ubuntu</td><td>22.04, 24.04, 26.04</td><td>UB22.04, UB24.04, UB26.04</td>
        </tr>
        <tr>
-         <td>Fedora</td><td>38,40, 42</td><td>FD38, FD40, FD42</td>
+         <td>Fedora</td><td>38,40, 42? 44</td><td>FD38, FD40, FD42, FD44</td>
        </tr>
        <tr>
          <td>Centos, Rocky</td><td>7, 8, 9, 10</td><td>CO7, CO8, CO9, CO10</td>
@@ -125,7 +125,7 @@ SALOME-master-native-<PLATFORM TAG>/salome
    ```python
    from salome.kernel import salome_test
    ```
-   - for SALOME versions up to 9.15.0:
+   - for SALOME versions up to 9.16.0:
    ```python
    import salome_test
    ```
