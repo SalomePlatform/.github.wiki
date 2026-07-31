@@ -31,7 +31,7 @@ Currently, the following Linux and Windows distributions are supported.
        </tr>
        <tr>
          <td rowspan=4 colspan=2>Windows</td>
-         <td>10</td><td>W10</td>
+         <td>10, 11</td><td>W10, W11</td>
        </tr>
      </body>
      <tfoot>
