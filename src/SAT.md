@@ -42,15 +42,16 @@ Currently, the following Linux and Windows distributions are supported.
 
 
 ### Building SALOME on Linux
+
 To build SALOME on Linux, you need to proceed as follows:
 
-1. Ensure that you have ``python-is-python3`` installed on your Linux distribution, otherwise, install it with this command line:
+1. Ensure that some of the mandatory prerequisites are installed on your Linux distribution. These are: ``python-is-python3, git, python3-distro`` and ``python3-pip``. If these are missing, run this command line:
 ```bash
-sudo apt install python-is-python3
+sudo apt install git python-is-python3 python3-distro python3-pip
 ```
 or:
 ```bash
-sudo dnf install python-is-python3
+sudo dnf install git python-is-python3 python3-distro python3-pip
 ```
 
 2. First, you need to clone SAT and SAT_SALOME:
