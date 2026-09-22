@@ -59,7 +59,7 @@ or:
 sudo dnf install git python-is-python3 python3-distro python3-pip
 ```
 
-2. You need then to clone SAT and SAT_SALOME:
+2. You then need to clone SAT and SAT_SALOME:
 ```bash
 export SALOME_WORKSPACE=$PWD
 git clone https://github.com/SalomePlatform/sat.git SAT
