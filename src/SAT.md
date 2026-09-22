@@ -43,6 +43,10 @@ Currently, the following Linux and Windows distributions are supported.
 
 ### Building SALOME on Linux
 
+> [!NOTE]
+> In addition to the description below, we provide ready-to-use Docker files for several Linux platforms. For additional information, please > refer to [sat_salome/dockers](https://github.com/SalomePlatform/sat_salome/tree/master/dockers).
+
+
 To build SALOME on Linux, you need to proceed as follows:
 
 1. Ensure that some of the mandatory prerequisites are installed on your Linux distribution. These are: ``python-is-python3, git, python3-distro`` and ``python3-pip``. If these are missing, run this command line:
