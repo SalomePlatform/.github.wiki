@@ -154,6 +154,68 @@ To run tests about SHAPER module only, type:
 SALOME-master-native-<PLATFORM TAG>/salome test -R SHAPER
 ```
 
+### Building SALOME on Linux from a source archive
+
+As an alternative to cloning SAT and the SALOME repositories, SALOME can be built from a single source archive, e.g. ``SALOME-9.16.0-native-UB24.04-SRC.tar.gz``. Such an archive embeds SAT, the application configuration and the sources.
+
+1. Extract the archive and move into the extracted directory:
+```bash
+tar xfz SALOME-9.16.0-native-UB24.04-SRC.tar.gz
+cd SALOME-9.16.0-native-UB24.04-SRC
+```
+
+2. Run the ``install_bin.sh`` script shipped with the archive:
+```bash
+./install_bin.sh
+```
+> [!NOTE]
+> The ``install_bin.sh`` script simply renames the ``BINARIES-UB24.04`` directory to ``INSTALL`` and runs ``sed`` on all files to replace the original installation path with the current one.
+
+3. Prepare the SALOME modules sources:
+```bash
+./sat/sat prepare SALOME-9.16.0-native --properties is_SALOME_product:yes
+```
+
+4. Compile the SALOME modules:
+```bash
+./sat/sat compile SALOME-9.16.0-native --properties is_SALOME_product:yes --clean_all
+```
+
+5. Check that everything is OK by running the non-regression tests. For instance, to run the GEOM tests:
+```bash
+./salome test -R GEOM
+```
+
+> [!TIP]
+> As for any SALOME installation, run ``./salome test -N`` to list the available tests.
+
+### Testing a SALOME archive without recompiling it
+
+A SALOME archive, e.g. ``SALOME-9.16.0-native-UB24.04-SRC.tar.gz``, can be tested as is, without compiling it again:
+
+1. Download the archive, extract it and move into the extracted directory:
+```bash
+tar xfz SALOME-9.16.0-native-UB24.04-SRC.tar.gz
+cd SALOME-9.16.0-native-UB24.04-SRC
+```
+
+2. Run the ``install_bin.sh`` script shipped with the archive:
+```bash
+./install_bin.sh
+```
+> [!NOTE]
+> The ``install_bin.sh`` script simply renames the ``BINARIES-UB24.04`` directory to ``INSTALL`` and runs ``sed`` on all files to replace the original installation path with the current one.
+
+3. Check that the non-regression tests pass. For instance, to run the GEOM tests:
+```bash
+./salome test -R GEOM
+```
+
+> [!WARNING]
+> Non-regression tests relying on MeshGems (3DS) will fail, since no MeshGems license is provided with the archive.
+> To use MeshGems, please refer to [MeshGems.md](MeshGems.md).
+
+
 ### Compiling a SALOME module in Debug mode
 To compile a SALOME module in Debug mode:
 
