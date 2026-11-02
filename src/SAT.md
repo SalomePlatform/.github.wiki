@@ -213,7 +213,7 @@ cd SALOME-9.16.0-native-UB24.04-SRC
 
 > [!WARNING]
 > Non-regression tests relying on MeshGems (3DS) will fail, since no MeshGems license is provided with the archive.
-> To use MeshGems, please refer to [MeshGems.md](MeshGems.md).
+> To use MeshGems, please refer to this [page](https://github.com/SalomePlatform/.github/wiki/MeshGems).
 
 
 ### Compiling a SALOME module in Debug mode
