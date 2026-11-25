@@ -44,8 +44,8 @@ Currently, the following Linux and Windows distributions are supported.
 ### Building SALOME on Linux
 
 > [!NOTE]
-> In addition to the description below, we provide ready-to-use Docker files for several Linux platforms.
-> For additional information, please refer to [sat_salome/dockers](https://github.com/SalomePlatform/sat_salome/tree/master/dockers).
+> In addition to the description below, we provide ready-to-use Docker and Singularity (Apptainer) files for several Linux platforms.
+> For additional information, please refer to [sat_salome/dockers](https://github.com/SalomePlatform/sat_salome/tree/master/containers).
 
 
 To build SALOME on Linux, you need to proceed as follows:
