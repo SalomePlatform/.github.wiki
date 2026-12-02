@@ -127,11 +127,6 @@ SALOME-master-native-<PLATFORM TAG>/salome
 
 10. Launch SALOME and type in the python prompt :
 
-   - for SALOME version master:
-   ```python
-   from salome.kernel import salome_test
-   ```
-   - for SALOME versions up to 9.16.0:
    ```python
    import salome_test
    ```
