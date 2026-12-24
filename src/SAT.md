@@ -3,7 +3,7 @@ Building and compiling SALOME is made more convenient with the SALOME  Tool (SAT
 
 
 
-Currently, the following Linux and Windows distributions are supported.
+Currently, the following Linux, macOS and Windows distributions are supported.
 
 <center>
     <table border=1>
@@ -30,6 +30,10 @@ Currently, the following Linux and Windows distributions are supported.
          <td>Centos, Rocky</td><td>7, 8, 9, 10</td><td>CO7, CO8, CO9, CO10</td>
        </tr>
        <tr>
+         <td colspan=2>macOS (Apple Silicon)</td>
+         <td>27</td><td>macOS27</td>
+       </tr>
+       <tr>
          <td rowspan=4 colspan=2>Windows</td>
          <td>10, 11</td><td>W10, W11</td>
        </tr>
@@ -40,8 +44,11 @@ Currently, the following Linux and Windows distributions are supported.
   </table>
 </center>
 
+> [!NOTE]
+> For macOS, the SALOME-master developments are currently under review and will be released soon. For now, we only support SALOME-9.16.0.
 
-### Building SALOME on Linux
+
+## Building SALOME on Linux
 
 > [!NOTE]
 > In addition to the description below, we provide ready-to-use Docker and Singularity (Apptainer) files for several Linux platforms.
@@ -257,6 +264,158 @@ SALOME-master-native-<PLATFORM TAG>/salome
 3. Attach gdb to the ``SALOME_Session_NoServer`` process
 
 
+## Building SALOME-9.16.0 on macOS
+
+SALOME is built on Apple Silicon with a dedicated application, ``SALOME-9.16.0-macOS.pyconf``, which is the version to use for now.
+
+> [!WARNING]
+> ``SALOME-master-macOS`` is also available, but the master branch is still under development and will be published soon.
+>
+
+> [!NOTE]
+> The ``<PLATFORM TAG>`` refers to the major Darwin kernel version (the leading number returned by ``uname -r``).
+
+To build SALOME on macOS, you need to proceed as follows:
+
+1. Install the [Xcode Command Line Tools](https://developer.apple.com/documentation/xcode/command-line-tools), which provide ``git``, ``python3`` and the Apple ``clang`` compilers:
+```bash
+xcode-select --install
+```
+
+2. Install [Homebrew](https://brew.sh), then the system prerequisites:
+```bash
+brew install gcc autoconf automake libtool pkgconf bison gmp mpfr libmpc xz zstd lz4
+```
+> [!NOTE]
+> Only ``gfortran`` is used from ``gcc``: C and C++ sources are compiled with Apple clang.
+
+3. Install the following ``pip`` packages :
+```bash
+python3 -m pip install distro dmgbuild
+```
+These are installed in ``$HOME/Library/Python``.
+
+4. Clone ``SAT`` and ``SAT_SALOME``:
+```bash
+export SALOME_WORKSPACE=$PWD
+git clone https://github.com/SalomePlatform/sat.git SAT
+# Minor fix to ensure that we can bootstrap python3
+sed -i "" "s/env python/env python3/g" SAT/sat
+git clone https://github.com/SalomePlatform/sat_salome.git SAT_SALOME
+```
+> [!WARNING]
+> SAT does not allow spaces in its installation directory.
+  
+5. Run the following command to expose ``SAT_SALOME`` to ``SAT``
+
+```bash
+cd $SALOME_WORKSPACE
+SAT/sat init --add_project $PWD/SAT_SALOME/salome.pyconf
+```
+
+6. Check that ``SALOME-9.16.0-macOS`` is exposed:
+```bash
+cd $SALOME_WORKSPACE
+SAT/sat config --list | grep macOS
+```
+
+7. Check that all system prerequisites are present and install the missing ones with ``brew install``:
+
+```bash
+cd $SALOME_WORKSPACE
+SAT/sat config SALOME-9.16.0-macOS --check_system
+```
+
+8. Check that the macOS SDK requested by the application is installed. Compare the available version:
+
+```bash
+xcrun --sdk macosx --show-sdk-version
+```
+with ``build_sdk`` in ``SAT_SALOME/applications/SALOME-9.16.0-macOS.pyconf``. If they differ, set ``build_sdk`` to the available version. ``minimal_sdk`` is the oldest macOS version on which the binaries can run. This version is set to ``15``.
+
+9. Prepare SALOME source code:
+
+```bash
+cd $SALOME_WORKSPACE
+SAT/sat -o "APPLICATION.properties.git_server='github'" prepare SALOME-9.16.0-macOS
+```
+
+10. Compile SALOME by running:
+
+```bash
+cd $SALOME_WORKSPACE
+SAT/sat -o "APPLICATION.properties.git_server='github'" compile SALOME-9.16.0-macOS --clean_all
+```
+
+> [!NOTE]
+> SAT creates an isolated Homebrew environment in ``SALOME-9.16.0-<PLATFORM TAG>/BREW_ENV``. It contains only the formulae listed in step 2, so that other Homebrew packages (Qt, Boost, HDF5...) are not picked up by the build.
+> To generate it again, run ``SAT/sat config SALOME-9.16.0-macOS --brew_env``.
+
+> [!NOTE]
+> For each product `P`, the compilation log messages are saved in ``SALOME-9.16.0-<PLATFORM TAG>/LOGS/P``.
+> For instance, ``ParaView`` compilation log file is saved in ``SALOME-9.16.0-<PLATFORM TAG>/LOGS/ParaView/script``.
+
+11. Generate the environment scripts and a SALOME launcher
+
+```bash
+cd $SALOME_WORKSPACE
+SAT/sat -o "APPLICATION.properties.git_server='github'" environ SALOME-9.16.0-macOS
+SAT/sat -o "APPLICATION.properties.git_server='github'" launcher SALOME-9.16.0-macOS --name salome
+```
+
+12. Launch SALOME:
+```bash
+cd $SALOME_WORKSPACE
+SALOME-9.16.0-<PLATFORM TAG>/salome
+```
+
+13. Run the SALOME tests, for instance those of the GEOM module:
+```bash
+cd $SALOME_WORKSPACE
+SALOME-9.16.0-<PLATFORM TAG>/salome test -N
+SALOME-9.16.0-<PLATFORM TAG>/salome test -R GEOM
+```
+
+### Creating a macOS application and a disk image
+
+Once SALOME is compiled, create ``SALOME.app`` and ``SALOME.dmg`` in ``SALOME-9.16.0-<PLATFORM TAG>/PACKAGE``:
+```bash
+cd $SALOME_WORKSPACE
+SAT/sat -o "APPLICATION.properties.git_server='github'" package SALOME-9.16.0-macOS --archive-type dmg --name SALOME
+```
+Add ``--slim`` to leave out the development files, ``--icon salome.png`` to set the icon, or ``--no_dmg`` to create the application only.
+
+> [!WARNING]
+> The application is not notarized: macOS blocks its first launch when it has been downloaded from the Internet. Allow it in System Settings > Privacy & Security.
+
+### Compiling a SALOME module in Debug mode on macOS
+
+1. Edit file ``SAT_SALOME/applications/SALOME-9.16.0-macOS.pyconf`` and set ``debug`` to ``yes``. Then compile the module (e.g. SHAPER):
+```bash
+cd $SALOME_WORKSPACE
+SAT/sat -o "APPLICATION.properties.git_server='github'" compile SALOME-9.16.0-macOS -p SHAPER --clean_all
+```
+
+2. To compile it again after a change in the sources, without SAT:
+```bash
+cd $SALOME_WORKSPACE
+source SALOME-9.16.0-<PLATFORM TAG>/env_build.sh
+cd SALOME-9.16.0-<PLATFORM TAG>/BUILD/SHAPER
+make -j$(sysctl -n hw.ncpu)
+make install
+```
+
+### Debugging SALOME on macOS
+
+Launch SALOME, then attach ``lldb``, provided by the [Xcode Command Line Tools](https://developer.apple.com/documentation/xcode/command-line-tools), to the ``SALOME_Session_Server_No_Server`` process:
+
+```bash
+lldb -n SALOME_Session_Server_No_Server
+```
+
+Note that you can also use the crash reports automatically generated by macOS, in JSON format (files with suffix ``.ips``) in ``$HOME/Library/Logs/DiagnosticReports/*.ips`` or system wide, in ``/Library/Logs/DiagnosticReports``.
+
+
 ## Building SALOME on Windows
 To build SALOME on Windows, a certain number of prerequisites need to be met.
 - [git](https://gitforwindows.org/) needs to be installed
@@ -366,3 +525,4 @@ SALOME-master\W64\Python\python.exe SAT\sat -o "APPLICATION.properties.git_serve
 Visual C++ solutions are available in: ``SALOME-master\BUILD\SHAPER``.
 
 Log files associated to the compilation are available in: ``SALOME-master\LOGS\SHAPER``.
+
